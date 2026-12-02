@@ -1,13 +1,5 @@
 [
   {
-    "date": "2026-08-15",
-    "close": 94.15,
-    "sma200": 77.72,
-    "deviation": 21.15,
-    "rsi": 60.1,
-    "status": "안정"
-  },
-  {
     "date": "2026-08-17",
     "close": 94.15,
     "sma200": 77.72,
@@ -884,6 +876,21 @@
     "k_sma200": 39730.0,
     "k_deviation": -24.57,
     "k_rsi": 35.4,
+    "k_status": "2단계",
+    "combined": "both"
+  },
+  {
+    "date": "2026-12-03",
+    "close": 75.04,
+    "sma200": 83.76,
+    "deviation": -10.41,
+    "rsi": 43.9,
+    "status": "1단계",
+    "k_date": "2026-12-02",
+    "k_close": 30495.0,
+    "k_sma200": 39712.0,
+    "k_deviation": -23.21,
+    "k_rsi": 36.5,
     "k_status": "2단계",
     "combined": "both"
   }
