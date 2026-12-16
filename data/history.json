@@ -951,16 +951,16 @@
   },
   {
     "date": "2026-12-16",
-    "close": 67.21,
+    "close": 67.25,
     "sma200": 83.87,
-    "deviation": -19.87,
+    "deviation": -19.82,
     "rsi": 38.4,
     "status": "2단계",
-    "k_date": "2026-12-15",
-    "k_close": 28665.0,
-    "k_sma200": 39516.0,
-    "k_deviation": -27.46,
-    "k_rsi": 35.4,
+    "k_date": "2026-12-16",
+    "k_close": 28580.0,
+    "k_sma200": 39497.0,
+    "k_deviation": -27.64,
+    "k_rsi": 35.3,
     "k_status": "3단계",
     "combined": "both"
   }
