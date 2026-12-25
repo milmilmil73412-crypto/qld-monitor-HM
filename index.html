@@ -14,7 +14,7 @@
             --border-color: rgba(255,255,255,0.08);
             --text-primary: #f1f5f9;
             --text-secondary: #8b9bb4;
-            --status-color: #ff6b35;
+            --status-color: #ffaa00;
         }
 
         * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',system-ui,-apple-system,sans-serif; }
@@ -236,49 +236,49 @@
     <div class="container">
         <header>
             <h1>📊 QLD 모니터링 대시보드</h1>
-            <div class="last-updated">마지막 업데이트: 2026-12-24 11:27 KST</div>
+            <div class="last-updated">마지막 업데이트: 2026-12-25 11:27 KST</div>
         </header>
 
         <!-- 상태 히어로 카드 -->
         <div class="glass-card hero-card" id="hero-status">
-            <div class="hero-emoji">🟠</div>
+            <div class="hero-emoji">🟡</div>
             <div class="metric-sub">QLD (달러 기준)</div>
-            <div class="hero-title">1단계</div>
-            <div class="hero-desc">조정 진입 — 참고용 (규칙상 추가매수 없음)</div>
+            <div class="hero-title">관심</div>
+            <div class="hero-desc">조정 근처 — 참고용</div>
         </div>
 
         <!-- 핵심 지표 카드 -->
         <div class="metrics-grid">
             <div class="glass-card" id="metric-close">
                 <div class="metric-title">현재가 (QLD)</div>
-                <div class="metric-value">$75.39</div>
-                <div class="metric-sub">SMA200: $84.04</div>
+                <div class="metric-value">$77.05</div>
+                <div class="metric-sub">SMA200: $83.93</div>
             </div>
             <div class="glass-card" id="metric-deviation">
                 <div class="metric-title">200일선 괴리율</div>
-                <div class="metric-value" style="color:#ff3860">-10.30%</div>
+                <div class="metric-value" style="color:#ffaa00">-8.20%</div>
                 <div class="metric-sub">임계: -10% / -18% / -26%</div>
             </div>
             <div class="glass-card" id="metric-rsi">
                 <div class="metric-title">주봉 RSI (진행형)</div>
-                <div class="metric-value" style="color:#ffaa00">45.4</div>
+                <div class="metric-value" style="color:#ffaa00">46.7</div>
                 <div class="metric-sub">임계: 48 / 42 / 36</div>
             </div>
         </div>
 
 
         <!-- K-QLD (원화 기준) -->
-        <div class="glass-card" id="kqld-section" style="margin-bottom:1.5rem;border:1px solid #ff386066;">
-            <div class="metric-title">K-QLD 418660 (원화 기준) · 기준일 2026-12-23</div>
-            <div style="font-size:1.6rem;font-weight:700;color:#ff3860;margin:0.3rem 0;">🔴 2단계</div>
+        <div class="glass-card" id="kqld-section" style="margin-bottom:1.5rem;border:1px solid #ff6b3566;">
+            <div class="metric-title">K-QLD 418660 (원화 기준) · 기준일 2026-12-24</div>
+            <div style="font-size:1.6rem;font-weight:700;color:#ff6b35;margin:0.3rem 0;">🟠 1단계</div>
             <div class="metrics-grid" style="margin:0.8rem 0 0;">
-                <div><div class="metric-sub">종가 / 200일선</div><div class="metric-value" style="font-size:1.3rem;">31,175원</div><div class="metric-sub">SMA200 39,455원</div></div>
-                <div><div class="metric-sub">200일선 괴리율</div><div class="metric-value" style="font-size:1.3rem;color:#ff3860">-20.99%</div><div class="metric-sub">1단계까지 0.00%p</div></div>
-                <div><div class="metric-sub">주봉 RSI</div><div class="metric-value" style="font-size:1.3rem;color:#ff3860">41.0</div><div class="metric-sub">1단계까지 0.0pt</div></div>
+                <div><div class="metric-sub">종가 / 200일선</div><div class="metric-value" style="font-size:1.3rem;">32,120원</div><div class="metric-sub">SMA200 39,446원</div></div>
+                <div><div class="metric-sub">200일선 괴리율</div><div class="metric-value" style="font-size:1.3rem;color:#ff3860">-18.57%</div><div class="metric-sub">1단계까지 0.00%p</div></div>
+                <div><div class="metric-sub">주봉 RSI</div><div class="metric-value" style="font-size:1.3rem;color:#ffaa00">42.9</div><div class="metric-sub">1단계까지 0.0pt</div></div>
             </div>
             <div style="margin-top:1rem;padding-top:0.8rem;border-top:1px solid rgba(148,163,184,0.2);">
-                <b>종합: 🔴🔴 둘 다 신호</b>
-                <div class="metric-sub" style="margin-top:0.3rem;">나스닥 자체 하락 + 원화 기준으로도 싼 구간 (참고용, 매수량은 목표비중 규칙대로)</div>
+                <b>종합: ⚪🔴 K-QLD만 신호</b>
+                <div class="metric-sub" style="margin-top:0.3rem;">나스닥보다 환율(원화 강세) 영향이 큰 신호 (참고용)</div>
             </div>
         </div>
 
@@ -288,11 +288,11 @@
                 <div class="metric-title">1단계 진입까지 — 괴리율</div>
                 <div class="progress-container">
                     <div class="progress-label">
-                        <span>현재: -10.30%</span>
-                        <span>목표: -10% (0.00%p 남음)</span>
+                        <span>현재: -8.20%</span>
+                        <span>목표: -10% (1.80%p 남음)</span>
                     </div>
                     <div class="progress-bar-bg">
-                        <div class="progress-fill reached" id="dev-bar"></div>
+                        <div class="progress-fill" id="dev-bar"></div>
                     </div>
                 </div>
             </div>
@@ -300,7 +300,7 @@
                 <div class="metric-title">1단계 진입까지 — RSI</div>
                 <div class="progress-container">
                     <div class="progress-label">
-                        <span>현재: 45.4</span>
+                        <span>현재: 46.7</span>
                         <span>목표: 48 (0.0pt 남음)</span>
                     </div>
                     <div class="progress-bar-bg">
@@ -433,13 +433,13 @@
         // ── Progress Bar Animation ──
         window.addEventListener('load', function() {
             setTimeout(function() {
-                document.getElementById('dev-bar').style.width = '100.0%';
+                document.getElementById('dev-bar').style.width = '82.0%';
                 document.getElementById('rsi-bar').style.width = '100.0%';
             }, 300);
         });
 
         // ── Chart ──
-        const chartData = [{"date": "2026-11-18", "close": 73.98, "sma200": 83.6, "deviation": -11.5, "rsi": 39.3, "status": "1단계", "k_date": "2026-11-17", "k_close": 31255.0, "k_sma200": 39994.0, "k_deviation": -21.85, "k_rsi": 35.7, "k_status": "2단계", "combined": "both"}, {"date": "2026-11-19", "close": 74.51, "sma200": 83.62, "deviation": -10.89, "rsi": 39.7, "status": "1단계", "k_date": "2026-11-18", "k_close": 30940.0, "k_sma200": 39972.0, "k_deviation": -22.6, "k_rsi": 35.3, "k_status": "2단계", "combined": "both"}, {"date": "2026-11-20", "close": 71.26, "sma200": 83.63, "deviation": -14.79, "rsi": 37.5, "status": "1단계", "k_date": "2026-11-19", "k_close": 31785.0, "k_sma200": 39953.0, "k_deviation": -20.44, "k_rsi": 36.4, "k_status": "2단계", "combined": "both"}, {"date": "2026-11-21", "close": 63.52, "sma200": 83.62, "deviation": -24.04, "rsi": 33.1, "status": "2단계", "k_date": "2026-11-20", "k_close": 29040.0, "k_sma200": 39926.0, "k_deviation": -27.26, "k_rsi": 33.1, "k_status": "3단계", "combined": "both"}, {"date": "2026-11-23", "close": 63.52, "sma200": 83.62, "deviation": -24.04, "rsi": 33.1, "status": "2단계", "k_date": "2026-11-20", "k_close": 29040.0, "k_sma200": 39926.0, "k_deviation": -27.26, "k_rsi": 33.1, "k_status": "3단계", "combined": "both"}, {"date": "2026-11-24", "close": 71.91, "sma200": 83.64, "deviation": -14.02, "rsi": 41.0, "status": "1단계", "k_date": "2026-11-23", "k_close": 28355.0, "k_sma200": 39890.0, "k_deviation": -28.92, "k_rsi": 32.3, "k_status": "3단계", "combined": "both"}, {"date": "2026-11-25", "close": 69.07, "sma200": 83.63, "deviation": -17.41, "rsi": 38.5, "status": "1단계", "k_date": "2026-11-24", "k_close": 30245.0, "k_sma200": 39865.0, "k_deviation": -24.13, "k_rsi": 35.9, "k_status": "2단계", "combined": "both"}, {"date": "2026-11-26", "close": 68.15, "sma200": 83.63, "deviation": -18.51, "rsi": 37.7, "status": "2단계", "k_date": "2026-11-25", "k_close": 28155.0, "k_sma200": 39829.0, "k_deviation": -29.31, "k_rsi": 32.2, "k_status": "3단계", "combined": "both"}, {"date": "2026-11-27", "close": 68.15, "sma200": 83.63, "deviation": -18.51, "rsi": 37.7, "status": "2단계", "k_date": "2026-11-26", "k_close": 28990.0, "k_sma200": 39800.0, "k_deviation": -27.16, "k_rsi": 33.1, "k_status": "3단계", "combined": "both"}, {"date": "2026-11-28", "close": 71.75, "sma200": 83.64, "deviation": -14.22, "rsi": 40.9, "status": "1단계", "k_date": "2026-11-27", "k_close": 30025.0, "k_sma200": 39779.0, "k_deviation": -24.52, "k_rsi": 35.4, "k_status": "2단계", "combined": "both"}, {"date": "2026-11-30", "close": 71.75, "sma200": 83.64, "deviation": -14.22, "rsi": 40.9, "status": "1단계", "k_date": "2026-11-27", "k_close": 30025.0, "k_sma200": 39779.0, "k_deviation": -24.52, "k_rsi": 35.4, "k_status": "2단계", "combined": "both"}, {"date": "2026-12-01", "close": 73.35, "sma200": 83.67, "deviation": -12.34, "rsi": 42.5, "status": "1단계", "k_date": "2026-12-01", "k_close": 29970.0, "k_sma200": 39730.0, "k_deviation": -24.57, "k_rsi": 35.4, "k_status": "2단계", "combined": "both"}, {"date": "2026-12-03", "close": 75.04, "sma200": 83.76, "deviation": -10.41, "rsi": 43.9, "status": "1단계", "k_date": "2026-12-02", "k_close": 30495.0, "k_sma200": 39712.0, "k_deviation": -23.21, "k_rsi": 36.5, "k_status": "2단계", "combined": "both"}, {"date": "2026-12-04", "close": 76.45, "sma200": 83.81, "deviation": -8.78, "rsi": 45.0, "status": "관심", "k_date": "2026-12-04", "k_close": 29640.0, "k_sma200": 39681.0, "k_deviation": -25.3, "k_rsi": 34.9, "k_status": "2단계", "combined": "kqld_only"}, {"date": "2026-12-05", "close": 72.42, "sma200": 83.83, "deviation": -13.61, "rsi": 41.7, "status": "1단계", "k_date": "2026-12-04", "k_close": 29640.0, "k_sma200": 39681.0, "k_deviation": -25.3, "k_rsi": 34.9, "k_status": "2단계", "combined": "both"}, {"date": "2026-12-07", "close": 72.42, "sma200": 83.83, "deviation": -13.61, "rsi": 41.7, "status": "1단계", "k_date": "2026-12-04", "k_close": 29640.0, "k_sma200": 39681.0, "k_deviation": -25.3, "k_rsi": 34.9, "k_status": "2단계", "combined": "both"}, {"date": "2026-12-08", "close": 70.08, "sma200": 83.84, "deviation": -16.41, "rsi": 40.0, "status": "1단계", "k_date": "2026-12-08", "k_close": 28935.0, "k_sma200": 39628.0, "k_deviation": -26.98, "k_rsi": 34.0, "k_status": "3단계", "combined": "both"}, {"date": "2026-12-09", "close": 71.29, "sma200": 83.86, "deviation": -14.99, "rsi": 40.8, "status": "1단계", "k_date": "2026-12-08", "k_close": 28935.0, "k_sma200": 39628.0, "k_deviation": -26.98, "k_rsi": 33.9, "k_status": "3단계", "combined": "both"}, {"date": "2026-12-10", "close": 72.19, "sma200": 83.88, "deviation": -13.94, "rsi": 41.4, "status": "1단계", "k_date": "2026-12-10", "k_close": 28625.0, "k_sma200": 39585.0, "k_deviation": -27.69, "k_rsi": 33.5, "k_status": "3단계", "combined": "both"}, {"date": "2026-12-11", "close": 67.44, "sma200": 83.87, "deviation": -19.59, "rsi": 38.4, "status": "2단계", "k_date": "2026-12-11", "k_close": 27195.0, "k_sma200": 39556.0, "k_deviation": -31.25, "k_rsi": 31.8, "k_status": "3단계", "combined": "both"}, {"date": "2026-12-12", "close": 69.11, "sma200": 83.88, "deviation": -17.6, "rsi": 39.4, "status": "1단계", "k_date": "2026-12-11", "k_close": 27195.0, "k_sma200": 39556.0, "k_deviation": -31.25, "k_rsi": 31.8, "k_status": "3단계", "combined": "both"}, {"date": "2026-12-14", "close": 69.11, "sma200": 83.88, "deviation": -17.6, "rsi": 39.4, "status": "1단계", "k_date": "2026-12-14", "k_close": 28310.0, "k_sma200": 39534.0, "k_deviation": -28.39, "k_rsi": 34.6, "k_status": "3단계", "combined": "both"}, {"date": "2026-12-16", "close": 67.25, "sma200": 83.87, "deviation": -19.82, "rsi": 38.4, "status": "2단계", "k_date": "2026-12-16", "k_close": 28580.0, "k_sma200": 39497.0, "k_deviation": -27.64, "k_rsi": 35.3, "k_status": "3단계", "combined": "both"}, {"date": "2026-12-17", "close": 66.07, "sma200": 83.86, "deviation": -21.22, "rsi": 37.7, "status": "2단계", "k_date": "2026-12-16", "k_close": 28580.0, "k_sma200": 39497.0, "k_deviation": -27.64, "k_rsi": 35.3, "k_status": "3단계", "combined": "both"}, {"date": "2026-12-18", "close": 68.65, "sma200": 83.87, "deviation": -18.15, "rsi": 39.3, "status": "2단계", "k_date": "2026-12-17", "k_close": 29650.0, "k_sma200": 39484.0, "k_deviation": -24.91, "k_rsi": 37.8, "k_status": "2단계", "combined": "both"}, {"date": "2026-12-19", "close": 74.78, "sma200": 83.9, "deviation": -10.87, "rsi": 44.7, "status": "1단계", "k_date": "2026-12-18", "k_close": 30565.0, "k_sma200": 39472.0, "k_deviation": -22.57, "k_rsi": 39.7, "k_status": "2단계", "combined": "both"}, {"date": "2026-12-21", "close": 77.1, "sma200": 83.95, "deviation": -8.16, "rsi": 46.6, "status": "관심", "k_date": "2026-12-18", "k_close": 30565.0, "k_sma200": 39472.0, "k_deviation": -22.57, "k_rsi": 39.7, "k_status": "2단계", "combined": "kqld_only"}, {"date": "2026-12-22", "close": 77.42, "sma200": 84.01, "deviation": -7.84, "rsi": 46.9, "status": "관심", "k_date": "2026-12-21", "k_close": 32220.0, "k_sma200": 39470.0, "k_deviation": -18.37, "k_rsi": 43.1, "k_status": "1단계", "combined": "kqld_only"}, {"date": "2026-12-23", "close": 77.42, "sma200": 84.01, "deviation": -7.84, "rsi": 46.9, "status": "관심", "k_date": "2026-12-22", "k_close": 32000.0, "k_sma200": 39463.0, "k_deviation": -18.91, "k_rsi": 42.7, "k_status": "1단계", "combined": "kqld_only"}, {"date": "2026-12-24", "close": 75.39, "sma200": 84.04, "deviation": -10.3, "rsi": 45.4, "status": "1단계", "k_date": "2026-12-23", "k_close": 31175.0, "k_sma200": 39455.0, "k_deviation": -20.99, "k_rsi": 41.0, "k_status": "2단계", "combined": "both"}];
+        const chartData = [{"date": "2026-11-19", "close": 74.51, "sma200": 83.62, "deviation": -10.89, "rsi": 39.7, "status": "1단계", "k_date": "2026-11-18", "k_close": 30940.0, "k_sma200": 39972.0, "k_deviation": -22.6, "k_rsi": 35.3, "k_status": "2단계", "combined": "both"}, {"date": "2026-11-20", "close": 71.26, "sma200": 83.63, "deviation": -14.79, "rsi": 37.5, "status": "1단계", "k_date": "2026-11-19", "k_close": 31785.0, "k_sma200": 39953.0, "k_deviation": -20.44, "k_rsi": 36.4, "k_status": "2단계", "combined": "both"}, {"date": "2026-11-21", "close": 63.52, "sma200": 83.62, "deviation": -24.04, "rsi": 33.1, "status": "2단계", "k_date": "2026-11-20", "k_close": 29040.0, "k_sma200": 39926.0, "k_deviation": -27.26, "k_rsi": 33.1, "k_status": "3단계", "combined": "both"}, {"date": "2026-11-23", "close": 63.52, "sma200": 83.62, "deviation": -24.04, "rsi": 33.1, "status": "2단계", "k_date": "2026-11-20", "k_close": 29040.0, "k_sma200": 39926.0, "k_deviation": -27.26, "k_rsi": 33.1, "k_status": "3단계", "combined": "both"}, {"date": "2026-11-24", "close": 71.91, "sma200": 83.64, "deviation": -14.02, "rsi": 41.0, "status": "1단계", "k_date": "2026-11-23", "k_close": 28355.0, "k_sma200": 39890.0, "k_deviation": -28.92, "k_rsi": 32.3, "k_status": "3단계", "combined": "both"}, {"date": "2026-11-25", "close": 69.07, "sma200": 83.63, "deviation": -17.41, "rsi": 38.5, "status": "1단계", "k_date": "2026-11-24", "k_close": 30245.0, "k_sma200": 39865.0, "k_deviation": -24.13, "k_rsi": 35.9, "k_status": "2단계", "combined": "both"}, {"date": "2026-11-26", "close": 68.15, "sma200": 83.63, "deviation": -18.51, "rsi": 37.7, "status": "2단계", "k_date": "2026-11-25", "k_close": 28155.0, "k_sma200": 39829.0, "k_deviation": -29.31, "k_rsi": 32.2, "k_status": "3단계", "combined": "both"}, {"date": "2026-11-27", "close": 68.15, "sma200": 83.63, "deviation": -18.51, "rsi": 37.7, "status": "2단계", "k_date": "2026-11-26", "k_close": 28990.0, "k_sma200": 39800.0, "k_deviation": -27.16, "k_rsi": 33.1, "k_status": "3단계", "combined": "both"}, {"date": "2026-11-28", "close": 71.75, "sma200": 83.64, "deviation": -14.22, "rsi": 40.9, "status": "1단계", "k_date": "2026-11-27", "k_close": 30025.0, "k_sma200": 39779.0, "k_deviation": -24.52, "k_rsi": 35.4, "k_status": "2단계", "combined": "both"}, {"date": "2026-11-30", "close": 71.75, "sma200": 83.64, "deviation": -14.22, "rsi": 40.9, "status": "1단계", "k_date": "2026-11-27", "k_close": 30025.0, "k_sma200": 39779.0, "k_deviation": -24.52, "k_rsi": 35.4, "k_status": "2단계", "combined": "both"}, {"date": "2026-12-01", "close": 73.35, "sma200": 83.67, "deviation": -12.34, "rsi": 42.5, "status": "1단계", "k_date": "2026-12-01", "k_close": 29970.0, "k_sma200": 39730.0, "k_deviation": -24.57, "k_rsi": 35.4, "k_status": "2단계", "combined": "both"}, {"date": "2026-12-03", "close": 75.04, "sma200": 83.76, "deviation": -10.41, "rsi": 43.9, "status": "1단계", "k_date": "2026-12-02", "k_close": 30495.0, "k_sma200": 39712.0, "k_deviation": -23.21, "k_rsi": 36.5, "k_status": "2단계", "combined": "both"}, {"date": "2026-12-04", "close": 76.45, "sma200": 83.81, "deviation": -8.78, "rsi": 45.0, "status": "관심", "k_date": "2026-12-04", "k_close": 29640.0, "k_sma200": 39681.0, "k_deviation": -25.3, "k_rsi": 34.9, "k_status": "2단계", "combined": "kqld_only"}, {"date": "2026-12-05", "close": 72.42, "sma200": 83.83, "deviation": -13.61, "rsi": 41.7, "status": "1단계", "k_date": "2026-12-04", "k_close": 29640.0, "k_sma200": 39681.0, "k_deviation": -25.3, "k_rsi": 34.9, "k_status": "2단계", "combined": "both"}, {"date": "2026-12-07", "close": 72.42, "sma200": 83.83, "deviation": -13.61, "rsi": 41.7, "status": "1단계", "k_date": "2026-12-04", "k_close": 29640.0, "k_sma200": 39681.0, "k_deviation": -25.3, "k_rsi": 34.9, "k_status": "2단계", "combined": "both"}, {"date": "2026-12-08", "close": 70.08, "sma200": 83.84, "deviation": -16.41, "rsi": 40.0, "status": "1단계", "k_date": "2026-12-08", "k_close": 28935.0, "k_sma200": 39628.0, "k_deviation": -26.98, "k_rsi": 34.0, "k_status": "3단계", "combined": "both"}, {"date": "2026-12-09", "close": 71.29, "sma200": 83.86, "deviation": -14.99, "rsi": 40.8, "status": "1단계", "k_date": "2026-12-08", "k_close": 28935.0, "k_sma200": 39628.0, "k_deviation": -26.98, "k_rsi": 33.9, "k_status": "3단계", "combined": "both"}, {"date": "2026-12-10", "close": 72.19, "sma200": 83.88, "deviation": -13.94, "rsi": 41.4, "status": "1단계", "k_date": "2026-12-10", "k_close": 28625.0, "k_sma200": 39585.0, "k_deviation": -27.69, "k_rsi": 33.5, "k_status": "3단계", "combined": "both"}, {"date": "2026-12-11", "close": 67.44, "sma200": 83.87, "deviation": -19.59, "rsi": 38.4, "status": "2단계", "k_date": "2026-12-11", "k_close": 27195.0, "k_sma200": 39556.0, "k_deviation": -31.25, "k_rsi": 31.8, "k_status": "3단계", "combined": "both"}, {"date": "2026-12-12", "close": 69.11, "sma200": 83.88, "deviation": -17.6, "rsi": 39.4, "status": "1단계", "k_date": "2026-12-11", "k_close": 27195.0, "k_sma200": 39556.0, "k_deviation": -31.25, "k_rsi": 31.8, "k_status": "3단계", "combined": "both"}, {"date": "2026-12-14", "close": 69.11, "sma200": 83.88, "deviation": -17.6, "rsi": 39.4, "status": "1단계", "k_date": "2026-12-14", "k_close": 28310.0, "k_sma200": 39534.0, "k_deviation": -28.39, "k_rsi": 34.6, "k_status": "3단계", "combined": "both"}, {"date": "2026-12-16", "close": 67.25, "sma200": 83.87, "deviation": -19.82, "rsi": 38.4, "status": "2단계", "k_date": "2026-12-16", "k_close": 28580.0, "k_sma200": 39497.0, "k_deviation": -27.64, "k_rsi": 35.3, "k_status": "3단계", "combined": "both"}, {"date": "2026-12-17", "close": 66.07, "sma200": 83.86, "deviation": -21.22, "rsi": 37.7, "status": "2단계", "k_date": "2026-12-16", "k_close": 28580.0, "k_sma200": 39497.0, "k_deviation": -27.64, "k_rsi": 35.3, "k_status": "3단계", "combined": "both"}, {"date": "2026-12-18", "close": 68.65, "sma200": 83.87, "deviation": -18.15, "rsi": 39.3, "status": "2단계", "k_date": "2026-12-17", "k_close": 29650.0, "k_sma200": 39484.0, "k_deviation": -24.91, "k_rsi": 37.8, "k_status": "2단계", "combined": "both"}, {"date": "2026-12-19", "close": 74.78, "sma200": 83.9, "deviation": -10.87, "rsi": 44.7, "status": "1단계", "k_date": "2026-12-18", "k_close": 30565.0, "k_sma200": 39472.0, "k_deviation": -22.57, "k_rsi": 39.7, "k_status": "2단계", "combined": "both"}, {"date": "2026-12-21", "close": 77.1, "sma200": 83.95, "deviation": -8.16, "rsi": 46.6, "status": "관심", "k_date": "2026-12-18", "k_close": 30565.0, "k_sma200": 39472.0, "k_deviation": -22.57, "k_rsi": 39.7, "k_status": "2단계", "combined": "kqld_only"}, {"date": "2026-12-22", "close": 77.42, "sma200": 84.01, "deviation": -7.84, "rsi": 46.9, "status": "관심", "k_date": "2026-12-21", "k_close": 32220.0, "k_sma200": 39470.0, "k_deviation": -18.37, "k_rsi": 43.1, "k_status": "1단계", "combined": "kqld_only"}, {"date": "2026-12-23", "close": 77.42, "sma200": 84.01, "deviation": -7.84, "rsi": 46.9, "status": "관심", "k_date": "2026-12-22", "k_close": 32000.0, "k_sma200": 39463.0, "k_deviation": -18.91, "k_rsi": 42.7, "k_status": "1단계", "combined": "kqld_only"}, {"date": "2026-12-24", "close": 75.39, "sma200": 84.04, "deviation": -10.3, "rsi": 45.4, "status": "1단계", "k_date": "2026-12-23", "k_close": 31175.0, "k_sma200": 39455.0, "k_deviation": -20.99, "k_rsi": 41.0, "k_status": "2단계", "combined": "both"}, {"date": "2026-12-25", "close": 77.05, "sma200": 83.93, "deviation": -8.2, "rsi": 46.7, "status": "관심", "k_date": "2026-12-24", "k_close": 32120.0, "k_sma200": 39446.0, "k_deviation": -18.57, "k_rsi": 42.9, "k_status": "1단계", "combined": "kqld_only"}];
 
         function drawChart() {
             const canvas = document.getElementById('trendChart');
@@ -658,7 +658,7 @@
         // ── Portfolio Manager (localStorage) ──
         // ══════════════════════════════════════════════
         const PF_KEY = 'qld_portfolio_v2';
-        const SERVER_PRICES = {"458730": 14630.0, "418660": 31175.0, "0046A0": 9285.0, "USDKRW": 1334.0799560546875};
+        const SERVER_PRICES = {"458730": 14710.0, "418660": 32120.0, "0046A0": 9260.0, "USDKRW": 1333.0400390625};
         let usdKrwRate = SERVER_PRICES["USDKRW"] || 1380; // Python에서 수집한 환율
 
         const PF_COLORS = [
