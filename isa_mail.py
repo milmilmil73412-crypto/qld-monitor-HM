@@ -1,5 +1,5 @@
 """
-ISA 메일 본문 (HANDOFF 5장): 데일리 / 월급날 저녁 / 토요일 주간 / 잔고 확인
+ISA 메일 본문 (HANDOFF 5장): 데일리 / 월급날 저녁 / 토요일 주간
 
 ctx 키 (main.py에서 만든다)
   today(date), holdings(dict|None), has_balance(bool), pf(valuation|None), prices, prev_prices, week_prices,
@@ -108,12 +108,12 @@ def orders_table(r: dict, prices: dict) -> str:
 
 
 def todos(ctx: dict) -> list[dict]:
-    """오늘 할 일 목록. 우선순위 순서: ⚖️ 60% 초과 > 💰 투자일 > 📅 12월 점검 > 📷 캡처."""
+    """오늘 할 일 목록. 우선순위 순서: ⚖️ 60% 초과 > 💰 투자일 > 📅 12월 점검."""
     today, h, pf, prices = ctx["today"], ctx["holdings"], ctx["pf"], ctx["prices"]
     out = []
     if not ctx["has_balance"]:
-        out.append({"mark": "📷", "label": "잔고 캡처 보내기",
-                    "html": ul(["아직 저장된 잔고가 없어요", "나무증권 계좌잔고 화면 캡처 → 본인 Gmail로 보내기 (제목 없어도 됨)", "또는 아래 현황표에서 직접 입력"])})
+        out.append({"mark": "📷", "label": "현황표에 잔고 입력",
+                    "html": ul(["아직 저장된 잔고가 없어요", "아래 현황표에서 한 번 입력하면 돼요"])})
         return out
     if pf is None:
         out.append({"mark": "⚠️", "label": "시세 확인 실패",
@@ -129,7 +129,7 @@ def todos(ctx: dict) -> list[dict]:
         amt = isa.contribution_for(h, inv)
         plan = isa.monthly_plan(pf, prices, amt)
         out.append({"mark": "💰", "label": "투자일: 오늘 매수",
-                    "html": ul(["오늘은 투자일", "목표보다 부족한 종목부터 아래 주 수대로 사기", "산 뒤 잔고 업데이트 (캡처 또는 현황표)"]) + plan_table(plan, prices)
+                    "html": ul(["오늘은 투자일", "목표보다 부족한 종목부터 아래 주 수대로 사기", "산 뒤 수량은 현황표에서 고치기"]) + plan_table(plan, prices)
                             + _room_warning(h, today, amt)})
     if isa.is_december_check(today):
         dec = isa.december_check(pf, prices)
@@ -139,11 +139,6 @@ def todos(ctx: dict) -> list[dict]:
                             f"{NAMES[c]} {pf['weights'][c] * 100:.1f}% (목표 {TARGET_WEIGHTS[c] * 100:.0f}%)" for c in dec["off"]),
                             "K-QLD가 모자라면 예수금 → K-SGOV → K-SCHD 순으로 쓰기", "기존 종목은 팔지 않음"])
                                 + orders_table(dec, prices)})
-    last = isa.last_invest_day(today)
-    if last < today and (h.get("updated") or "") < last.isoformat():
-        out.append({"mark": "📷", "label": "잔고 캡처 필요",
-                    "html": ul([f"투자일 {d_str(last)}이 지났는데 잔고가 그대로예요 (마지막 {h.get('updated', '?')})",
-                                "샀다면 잔고 업데이트하기 (캡처 또는 현황표)"])})
     return out
 
 
@@ -271,7 +266,7 @@ def payday_email(ctx: dict, amount: int, invest_d: date, changed: bool = False) 
     when = "내일" if (invest_d - today).days == 1 else d_str(invest_d)
     if not pf:
         body = card("배분표를 만들지 못했어요",
-                    ul(["저장된 잔고가 없거나 시세를 못 가져왔어요", "잔고 업데이트하기 (캡처 또는 현황표)"])) + link_card()
+                    ul(["저장된 잔고가 없거나 시세를 못 가져왔어요", "현황표에서 잔고 고치기"])) + link_card()
         return f"[ISA {kind}] ⚠️ {when} 살 것 계산 실패", page(f"💰 {when} 살 것", d_str(invest_d), body)
     plan = isa.monthly_plan(pf, prices, amount)
     stale = ""
@@ -282,7 +277,7 @@ def payday_email(ctx: dict, amount: int, invest_d: date, changed: bool = False) 
     body = (card(f"💰 {d_str(invest_d)} 투자일에 살 것 (투자금 {won(amount)})",
                  ul(["목표(40/50/10)보다 부족한 종목부터", "1주 단위로 나눔"]) + plan_table(plan, prices)
                  + _room_warning(h, today, amount) + stale, border="#00d68f")
-            + card("금액이 다르면", ul(["현황표에서 이번 투자금을 바꾸면 바로 다시 계산", "또는 본인 Gmail로 <b>투자금 350만</b> 한 줄 보내기",
+            + card("금액이 다르면", ul(["현황표에서 이번 투자금을 바꾸면 바로 다시 계산",
                                        "가격은 오늘 종가 기준이라 실제 주문 때와 조금 다를 수 있어요"]))
             + link_card())
     subj = f"[ISA {kind}] 💰 {when} 살 것 · " + " / ".join(f"{NAMES[c]} {plan['shares'][c]}주" for c in CODES)
@@ -311,7 +306,7 @@ def weekly_email(ctx: dict, todo: list[dict]) -> tuple[str, str]:
                           + table(["종목", "가격 1주 전→지금", "주간", "비중 변화"], rows)))
         head = f"주간 {pct:+.1f}%"
     elif not ctx["has_balance"]:
-        parts.append(card("이번 주 수익", ul(["저장된 잔고가 없어서 계산하지 못했어요", "잔고 업데이트하기 (캡처 또는 현황표)"])))
+        parts.append(card("이번 주 수익", ul(["저장된 잔고가 없어서 계산하지 못했어요", "현황표에서 잔고 고치기"])))
     if todo:
         parts.append(card("할 일", "".join(f'<div style="margin-bottom:12px;"><b>{x["mark"]} {x["label"]}</b>{x["html"]}</div>' for x in todo), border="#3b82f6"))
     # 다음 주 일정 (다음 월~일)
@@ -337,37 +332,3 @@ def weekly_email(ctx: dict, todo: list[dict]) -> tuple[str, str]:
     mark = todo[0]["mark"] + " " if todo else ""
     subj = f"[ISA 주간] {mark}{head} · K-QLD {w} · QLD {_sig(ctx['qld_status'])} / K-QLD {_sig(ctx.get('k_status'))}"
     return subj, "".join(parts)
-
-
-# ─── 잔고 입력 결과 ───────────────────────────────────────────────────────────
-
-FIX_HELP = ul(["현황표에서 바로 고치기 (아래 버튼)", "또는 이 메일에 답장: <code>K-QLD 212</code>",
-               "여러 개는 쉼표로: <code>K-QLD 212, K-SCHD 10</code>", "예수금: <code>예수금 300000</code>"])
-
-
-def confirm_email(h: dict, ev: dict, pf: dict | None) -> tuple[str, str]:
-    rows = []
-    for c in CODES:
-        q = h["holdings"].get(c, 0)
-        rows.append([f"{NAMES[c]} ({c})", f"{q}주", won(pf["values"][c]) if pf else "-"])
-    for o in h.get("others", []):
-        rows.append([f"{o.get('name')} (기존)", f"{o.get('qty', '')}주", won(o.get("value_krw", 0))])
-    rows.append(["예수금", "", won(h.get("cash_krw", 0))])
-    total = ul([f"순자산(화면) {won(h['net_assets_read'])}" if h.get("net_assets_read") else "",
-                f"계산 총액 {won(pf['total'])}" if pf else "",
-                f"K-QLD {pf['weights'][KQLD] * 100:.1f}%" if pf else ""])
-    warns = ul([f"<span style='color:#ffaa00'>⚠️ {w}</span>" for w in ev.get("warns", [])], 13)
-    title = "✏️ 수정 반영" if ev["kind"] == "fix" else "📷 잔고 인식 결과"
-    body = (card(f"{title} (잔고 {h.get('updated', '?')} 기준)", table(["종목", "수량", "평가액(최근 종가)"], rows) + total + warns,
-                 border="#ffaa00" if ev.get("warns") else C_LINE)
-            + card("틀리면", FIX_HELP)
-            + link_card()
-            + card("개인정보", ul(["캡처는 Google Gemini가 읽어요", "무료 등급은 입력이 구글 서비스 개선에 쓰일 수 있어요", "계좌번호는 가리고 보내기"])))
-    subj = f"[ISA] {title} · " + " / ".join(f"{NAMES[c]} {h['holdings'].get(c, 0)}주" for c in CODES)
-    if ev.get("warns"):
-        subj += " · ⚠️ 확인 필요"
-    return subj, page(title, f"잔고 {h.get('updated', '?')}", body)
-
-
-def error_email(msg: str) -> tuple[str, str]:
-    return "[ISA] ⚠️ 잔고 입력 문제", page("⚠️ 잔고 입력 문제", "", card("내용", ul([msg])) + card("다시 보내는 방법", ul(["계좌잔고 캡처 첨부 → 본인 Gmail로 보내기", "제목은 없어도 돼요", "또는 현황표에서 직접 입력"])) + link_card())

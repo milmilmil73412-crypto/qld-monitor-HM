@@ -111,64 +111,13 @@ def test_parse_amount():
     assert isa.parse_amount("abc") is None
 
 
-def test_inbox_parsing():
-    import email as _email
-    from datetime import datetime
-    import isa_inbox as ib
-    assert ib.parse_fixes("[수정] K-QLD 212") == [(KQLD, 212)]
-    assert ib.parse_fixes("[수정] K-QLD 212, k-schd 10, 예수금 30만") == [(KQLD, 212), (SCHD, 10), ("cash", 300_000)]
-    # 꼬리표 없이도 한 줄 전체가 명령 형식이면 인정
-    assert ib.parse_fixes("K-QLD 212") == [(KQLD, 212)]
-    assert ib.parse_fixes("k-qld 212주, 예수금 300000") == [(KQLD, 212), ("cash", 300_000)]
-    assert ib.parse_fixes("수정 K-SGOV 30") == [(SGOV, 30)]
-    # 일반 메모는 무시
-    assert ib.parse_fixes("오늘 K-QLD 212주 샀다") == []
-    assert ib.parse_fixes("장보기 우유 2, 계란 30") == []
-    assert ib.parse_contrib("투자금 350만") == 3_500_000
-    assert ib.parse_contrib("[투자금] 3,500,000원") == 3_500_000
-    assert ib.parse_contrib("이번 달 투자금 350만 넣을까") is None
-    # 꼬리표 없는 다른 사진은 조용히 무시, [잔고] 꼬리표면 오류 안내
-    from datetime import datetime as _dt
-    _w = _dt(2026, 11, 5, 9, 0, tzinfo=ib.KST)
-    _orig = ib.gemini_read
-    ib.gemini_read = lambda imgs: {"is_balance_screen": False, "net_assets": 0, "items": []}
-    try:
-        h0 = {"updated": "2026-11-04", "holdings": {KQLD: 210}, "cash_krw": 1}
-        h1, ev = ib.apply_commands(dict(h0), [{"kind": "balance", "images": [("image/jpeg", b"x")], "when": _w, "tagged": False}])
-        assert ev == [] and h1["holdings"] == {KQLD: 210}
-        _, ev = ib.apply_commands(dict(h0), [{"kind": "balance", "images": [("image/jpeg", b"x")], "when": _w, "tagged": True}])
-        assert ev[0]["kind"] == "error"
-    finally:
-        ib.gemini_read = _orig
-    # 답장: 인용된 예시 문구는 무시
-    from email.message import EmailMessage
-    m = EmailMessage()
-    m["From"], m["Subject"] = "me@gmail.com", "Re: [ISA] x"
-    m.set_content("[수정] K-SGOV 33\n\n2026년 11월 4일 (수) 오전 7:00, <me@gmail.com>님이 작성:\n> [수정] K-QLD 212\n")
-    body = ib._own_text(_email.message_from_bytes(m.as_bytes()))
-    assert ib.parse_fixes(body) == [(SGOV, 33)], body
-    # 캡처 인식 결과 → holdings
-    parsed = {"is_balance_screen": True, "net_assets": 15_332_363, "items": [
-        {"name": "TIGER 미국나스닥100레버리지(합성)", "qty": 210, "value_krw": 7_044_450, "cur_price": 33_545},
-        {"name": "KODEX 미국나스닥100", "qty": 130, "value_krw": 3_220_100},
-        {"name": "KODEX 미국S&P500", "qty": 109, "value_krw": 2_471_030},
-        {"name": "SK하이닉스", "qty": 1, "value_krw": 1_414_000},
-        {"name": "삼성전자", "qty": 4, "value_krw": 888_000},
-        {"name": "우리금융지주", "qty": 1, "value_krw": 30_250}]}
-    h, warns = ib.to_holdings(parsed, "2026-11-04", {"_inbox": {"last_uid": 5}})
-    assert h["holdings"] == {SCHD: 0, KQLD: 210, SGOV: 0} and h["cash_krw"] == 264_533 and not warns, (h, warns)
-    assert len(h["others"]) == 5 and h["_inbox"] == {"last_uid": 5}
-    assert ib.map_code("TIGER 미국초단기(3개월이하)국채") == SGOV and ib.map_code("TIGER 미국배당다우존스") == SCHD
-    # 명령 반영: 수정 / 투자금
-    when = datetime(2026, 11, 21, 9, 0, tzinfo=ib.KST)
-    h2, ev = ib.apply_commands(h, [{"kind": "fix", "fixes": [(KQLD, 212)], "when": when},
-                                   {"kind": "contrib", "amount": 3_500_000, "when": when}])
-    assert h2["holdings"][KQLD] == 212 and h2["contrib_override"] == {"month": "2026-11", "amount": 3_500_000}
-    assert isa.contribution_for(h2, date(2026, 11, 23)) == 3_500_000
-    assert isa.contribution_for(h2, date(2026, 12, 22)) == isa.DEFAULT_CONTRIBUTION
-    # 잔고가 없으면 [수정]은 오류로 안내
-    _, ev = ib.apply_commands(None, [{"kind": "fix", "fixes": [(KQLD, 1)], "when": when}])
-    assert ev[0]["kind"] == "error"
+def test_no_capture_nag():
+    import isa_mail
+    # 투자일이 지났고 잔고가 오래됐어도 캡처를 재촉하지 않는다
+    h = dict(CURRENT, updated="2026-11-04")
+    ctx = {"today": date(2026, 12, 28), "holdings": h, "has_balance": True, "pf": isa.valuation(h, P), "prices": P}
+    assert "캡처" not in str(isa_mail.todos(ctx))
+    assert "캡처" not in str(isa_mail.payday_email(ctx, 2_000_000, date(2027, 1, 22)))
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 """
 ISA K-QLD 비중관리 알림 + QLD/K-QLD 신호(참고용) + 웹 대시보드
 ==========================================
-- 목표 K-SCHD 40 / K-QLD 50 / K-SGOV 10, 계산은 isa.py, 메일은 isa_mail.py, 잔고 입력은 isa_inbox.py
+- 목표 K-SCHD 40 / K-QLD 50 / K-SGOV 10, 계산은 isa.py, 메일은 isa_mail.py, 저장된 잔고 읽기는 isa_inbox.py
 - yfinance 기반 QLD 지표 계산 (200일선 괴리율, 주봉 RSI)
 - 상태 판정 (안정/관심/1단계/2단계/3단계)
 - Gmail SMTP 이메일 발송
@@ -516,7 +516,6 @@ def send_email(subject: str, html_body: str, dry_run: bool = False) -> None:
     msg["Subject"] = subject
     msg["From"] = gmail_address
     msg["To"] = gmail_address  # 자기 자신에게 발송
-    msg[isa_inbox.BOT_HEADER] = "1"  # 명령 메일로 다시 읽지 않도록 표시
 
     msg.attach(MIMEText(html_body, "html", "utf-8"))
 
@@ -1617,29 +1616,6 @@ def make_ctx(today, holdings, prices, prev=None, week=None, status=None, kqld=No
     }
 
 
-def send_inbox_events(events: list[dict], holdings: dict | None, now_kst: datetime, dry_run: bool) -> None:
-    """메일 명령 처리 결과(잔고 인식, 수정, 투자금 변경, 오류)를 메일로 알린다."""
-    if not events:
-        return
-    prices, _, _ = fetch_isa_prices(now_kst)
-    ctx = make_ctx(now_kst.date(), holdings, prices)
-    for ev in events:
-        if ev["kind"] in ("balance", "fix") and ctx["has_balance"]:
-            subj, html = isa_mail.confirm_email(ctx["holdings"], ev, ctx["pf"])
-        elif ev["kind"] == "contrib":
-            subj, html = isa_mail.payday_email(ctx, ev["amount"], ev["invest_day"], changed=True)
-        else:
-            subj, html = isa_mail.error_email(ev.get("msg", "알 수 없는 오류"))
-        send_email(subj, html, dry_run=dry_run)
-
-
-def run_inbox(now_kst: datetime, dry_run: bool) -> dict | None:
-    holdings = isa_inbox.load_holdings()
-    holdings, events = isa_inbox.process_inbox(holdings, dry_run)
-    send_inbox_events(events, holdings, now_kst, dry_run)
-    return holdings
-
-
 def run_payday(now_kst: datetime, dry_run: bool) -> None:
     """월급날 저녁: '내일 살 것' 배분표. 월급날이 아니면 아무것도 하지 않는다."""
     today = now_kst.date()
@@ -1647,7 +1623,7 @@ def run_payday(now_kst: datetime, dry_run: bool) -> None:
     if today != pay:
         print(f"ℹ️  오늘은 월급날이 아님 (이번 달 월급날 {pay}) → 종료")
         return
-    holdings = run_inbox(now_kst, dry_run)
+    holdings = isa_inbox.load_holdings()
     inv = isa.invest_day(today.year, today.month)
     prices, _, _ = fetch_isa_prices(now_kst)
     ctx = make_ctx(today, holdings, prices)
@@ -1661,8 +1637,8 @@ def main():
     parser = argparse.ArgumentParser(description="ISA K-QLD 비중관리 + QLD/K-QLD 신호 알림")
     parser.add_argument("--dry-run", action="store_true",
                         help="이메일 발송 없이 테스트 실행 (메일은 preview/ 폴더에 저장)")
-    parser.add_argument("--mode", choices=["daily", "payday", "inbox"], default="daily",
-                        help="daily: 데일리/토요일 주간 메일 + 대시보드, payday: 월급날 저녁 배분표, inbox: 명령 메일 확인")
+    parser.add_argument("--mode", choices=["daily", "payday"], default="daily",
+                        help="daily: 데일리/토요일 주간 메일 + 대시보드, payday: 월급날 저녁 배분표")
     parser.add_argument("--as-of", help="(시험용, --dry-run 전용) 오늘 날짜를 YYYY-MM-DD로 가정")
     args = parser.parse_args()
 
@@ -1677,15 +1653,12 @@ def main():
     print(f"🕐 실행 시간: {now_kst.strftime('%Y-%m-%d %H:%M:%S KST')} · 모드 {args.mode}")
     print(f"   요일: {['월','화','수','목','금','토','일'][weekday]}요일")
 
-    if args.mode == "inbox":
-        run_inbox(now_kst, args.dry_run)
-        return
     if args.mode == "payday":
         run_payday(now_kst, args.dry_run)
         return
 
-    # ── 0. 명령 메일 먼저 반영 (잔고 캡처, 수정, 투자금 변경) ──
-    holdings = run_inbox(now_kst, args.dry_run)
+    # ── 0. 현황표에서 저장한 잔고 읽기 ──
+    holdings = isa_inbox.load_holdings()
 
     # ── 1. 데이터 수집 ──
     print("\n📡 QLD 데이터 수집 중...")
