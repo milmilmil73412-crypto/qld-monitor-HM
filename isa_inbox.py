@@ -17,6 +17,7 @@ import imaplib
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime
@@ -310,6 +311,18 @@ def fetch_commands(state: dict) -> tuple[list[dict], dict]:
     return cmds, state
 
 
+def fetch_with_retry(state: dict, tries: int = 3, wait: int = 20) -> tuple[list[dict], dict] | None:
+    """Gmail 접속은 가끔 일시적으로 실패한다. 다시 시도하고, 끝내 안 되면 None."""
+    for i in range(1, tries + 1):
+        try:
+            return fetch_commands(state)
+        except (imaplib.IMAP4.error, OSError) as e:
+            print(f"⚠️  메일함 접속 실패 ({i}/{tries}): {type(e).__name__}")
+            if i < tries:
+                time.sleep(wait * i)
+    return None
+
+
 def apply_commands(holdings: dict | None, cmds: list[dict]) -> tuple[dict | None, list[dict]]:
     """명령을 순서대로 반영. 돌려주는 events는 메일로 알릴 내용."""
     events = []
@@ -360,7 +373,11 @@ def process_inbox(holdings: dict | None, dry_run: bool) -> tuple[dict | None, li
         return holdings, []
     try:
         state = (holdings or {}).get("_inbox", {})
-        cmds, new_state = fetch_commands(state)
+        fetched = fetch_with_retry(state)
+        if fetched is None:
+            # last_uid를 그대로 두므로 다음 실행이 같은 메일부터 다시 읽는다. 알림 메일은 보내지 않는다.
+            return holdings, []
+        cmds, new_state = fetched
         print(f"📬 명령 메일 {len(cmds)}건")
         if not cmds and new_state == state:
             return holdings, []
