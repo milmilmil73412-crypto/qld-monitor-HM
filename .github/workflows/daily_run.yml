@@ -2,17 +2,9 @@ name: ISA Daily Monitor
 
 on:
   schedule:
-    # UTC 22:07 (일~금) = KST 07:07 (월~토): 평일 데일리, 토요일 주간 요약
+    # UTC 22:07 (일~금) = KST 07:07 (월~토): 대시보드 갱신 (메일은 보내지 않음)
     - cron: '7 22 * * 0-5'
-    # UTC 09:07 (월~금) = KST 18:07: 월급날 저녁 배분표 (월급날이 아니면 바로 끝남)
-    - cron: '7 9 * * 1-5'
   workflow_dispatch:
-    inputs:
-      mode:
-        description: '실행 모드'
-        type: choice
-        options: [daily, payday]
-        default: daily
 
 permissions:
   contents: write
@@ -26,7 +18,7 @@ jobs:
   monitor:
     runs-on: ubuntu-latest
     env:
-      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '7 9 * * 1-5' && 'payday') || 'daily' }}
+      MODE: daily
 
     steps:
       - name: Checkout repository
@@ -46,8 +38,7 @@ jobs:
       # ⚠️ 공개 저장소라 이 로그는 누구나 볼 수 있다. 코드는 보유 수량·금액을 출력하지 않는다.
       - name: Run ISA monitor
         env:
-          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          # 메일 끔: GMAIL_ADDRESS / GMAIL_APP_PASSWORD를 넘기지 않으면 main.py가 발송을 건너뛴다
           HOLDINGS_JSON: ${{ vars.HOLDINGS_JSON }}
           PAYDAY_OVERRIDE: ${{ vars.PAYDAY_OVERRIDE }}
         run: python main.py --mode "$MODE"
