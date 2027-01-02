@@ -1,13 +1,5 @@
 [
   {
-    "date": "2026-09-15",
-    "close": NaN,
-    "sma200": 79.54,
-    "deviation": NaN,
-    "rsi": 55.1,
-    "status": "관심"
-  },
-  {
     "date": "2026-09-16",
     "close": NaN,
     "sma200": 79.64,
@@ -1049,6 +1041,21 @@
   },
   {
     "date": "2027-01-01",
+    "close": 73.58,
+    "sma200": 84.18,
+    "deviation": -12.6,
+    "rsi": 44.1,
+    "status": "1단계",
+    "k_date": "2026-12-30",
+    "k_close": 31720.0,
+    "k_sma200": 39062.0,
+    "k_deviation": -18.8,
+    "k_rsi": 42.7,
+    "k_status": "1단계",
+    "combined": "both"
+  },
+  {
+    "date": "2027-01-02",
     "close": 73.58,
     "sma200": 84.18,
     "deviation": -12.6,
